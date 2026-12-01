@@ -100,42 +100,20 @@ output instead.
 A Vite UI that imports the domain package needs two things in its `vite.config.ts`. The
 deployment builds each UI without building the domain package, so the UI aliases the package
 to its TypeScript source. And browsers cannot parse the entity decorators, so a UI that uses
-an entity class as a value (`new Customer()`, `instanceof Customer`) compiles them with a
-plugin; add `typescript` to the UI's dev dependencies for it. The domain package declares
-`"sideEffects": false`, so a UI that uses entities only as types and calls their repositories
-leaves the decorated classes out of its bundle. For a UI at `packages/ui/<name>`:
+an entity class as a value (`new Customer()`, `instanceof Customer`) compiles them with the
+`kinoticDecorators()` plugin of `@kinotic-ai/persistence/vite`; add
+`"@kinotic-ai/persistence": "catalog:"` and `typescript` to the UI's dev dependencies for it.
+The domain package declares `"sideEffects": false`, so a UI that uses entities only as types
+and calls their repositories leaves the decorated classes out of its bundle. For a UI at
+`packages/ui/<name>`:
 
 ```ts
 import { fileURLToPath } from 'node:url'
-import { defineConfig, type Plugin } from 'vite'
-import ts from 'typescript'
-
-// Compiles the TC39 decorators on entity and repository classes, which Vite leaves in the bundle
-function kinoticDecorators(): Plugin {
-  return {
-    name: 'kinotic-decorators',
-    enforce: 'pre',
-    transform(code, id) {
-      const file = id.split('?', 1)[0]
-      if (!file.endsWith('.ts') || file.includes('/node_modules/')
-          || !/from\s*['"]@kinotic-ai\/persistence['"]/.test(code)) {
-        return
-      }
-      const result = ts.transpileModule(code, {
-        fileName: file,
-        compilerOptions: {
-          target: ts.ScriptTarget.ES2022,
-          module: ts.ModuleKind.ESNext,
-          useDefineForClassFields: true,
-          sourceMap: true
-        }
-      })
-      return { code: result.outputText, map: result.sourceMapText }
-    }
-  }
-}
+import { kinoticDecorators } from '@kinotic-ai/persistence/vite'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
+  // Compiles the TC39 decorators on entity and repository classes, which Vite leaves in the bundle
   plugins: [kinoticDecorators()],
   resolve: {
     // The deployment builds this UI without building the domain package, so bundle its source
@@ -145,6 +123,10 @@ export default defineConfig({
   }
 })
 ```
+
+A UI signs its users in with `ApplicationLogin` of `@kinotic-ai/app-api`, built from
+`serverFromEnv(import.meta.env)`, and follows the session through `Kinotic.session` of
+`@kinotic-ai/core`; add both packages to the UI as `catalog:` dependencies.
 
 For production, build a microservice into a single-file executable from its package
 directory:

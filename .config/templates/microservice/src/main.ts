@@ -1,5 +1,5 @@
+import { appZone } from '@kinotic-ai/app-api'
 import { Kinotic } from '@kinotic-ai/core'
-import { appZone } from '@kinotic-ai/management-api'
 import config from '../../../../.config/kinotic.config'
 
 // Kinotic records a span for every service invocation, on both the calling and the receiving
