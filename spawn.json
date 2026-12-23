@@ -1,9 +1,9 @@
 {
     "globals": {
-        "kinoticAppApiVersion": "5.0.0-beta.3",
-        "kinoticCliVersion": "5.2.0-beta.50",
-        "kinoticCoreVersion": "5.0.0-beta.31",
-        "kinoticPersistenceVersion": "5.0.0-beta.22"
+        "kinoticAppApiVersion": "5.0.0-beta.14",
+        "kinoticCliVersion": "5.2.0-beta.65",
+        "kinoticCoreVersion": "5.0.0-beta.32",
+        "kinoticPersistenceVersion": "5.0.0-beta.23"
     },
     "propertySchema": {
         "projectName": {

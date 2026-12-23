@@ -124,8 +124,7 @@ export default defineConfig({
 })
 ```
 
-A UI signs its users in with `ApplicationLogin` of `@kinotic-ai/app-api`, built from
-`serverFromEnv(import.meta.env)`, and follows the session through `Kinotic.session` of
+A UI signs its users in with `new ApplicationLogin()` of `@kinotic-ai/app-api`, and follows the session through `Kinotic.session` of
 `@kinotic-ai/core`; add both packages to the UI as `catalog:` dependencies.
 
 For production, build a microservice into a single-file executable from its package
